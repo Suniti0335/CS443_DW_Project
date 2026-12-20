@@ -1,0 +1,12 @@
+﻿country_name,market_type,sales_gbp,returned_gbp,return_rate_pct
+Spain,International,97767.0,12955.0,13.25
+Denmark,International,67423.0,4067.0,6.03
+France,International,311090.0,17659.0,5.68
+Ireland,International,623414.0,20298.0,3.26
+United Kingdom,Domestic,16555366.0,386460.0,2.33
+Sweden,International,86319.0,1974.0,2.29
+Germany,International,383289.0,8715.0,2.27
+Switzerland,International,94025.0,1107.0,1.18
+Australia,International,167800.0,1518.0,0.9
+Belgium,International,56993.0,394.0,0.69
+Netherlands,International,549773.0,3678.0,0.67

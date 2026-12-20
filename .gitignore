@@ -1,0 +1,4 @@
+# SQLite DB is 343 MB (> GitHub 100 MB limit) — regenerate with the pipeline
+data/processed/retail_dw.db
+__pycache__/
+.ipynb_checkpoints/

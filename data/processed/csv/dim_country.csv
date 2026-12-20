@@ -1,0 +1,44 @@
+﻿country_key,source_country_name,country_name,iso2,iso3,region,subregion,currency_code,currency_name,market_type,is_manual_mapping
+-1,Unspecified,Unknown,,,Unknown,Unknown,,,Unknown,1
+1,Australia,Australia,AU,AUS,Oceania,Australia and New Zealand,AUD,Australian dollar,International,0
+2,Austria,Austria,AT,AUT,Europe,Central Europe,EUR,Euro,International,0
+3,Bahrain,Bahrain,BH,BHR,Asia,Western Asia,BHD,Bahraini dinar,International,0
+4,Belgium,Belgium,BE,BEL,Europe,Western Europe,EUR,Euro,International,0
+5,Bermuda,Bermuda,BM,BMU,Americas,North America,BMD,Bermudian dollar,International,0
+6,Brazil,Brazil,BR,BRA,Americas,South America,BRL,Brazilian real,International,0
+7,Canada,Canada,CA,CAN,Americas,North America,CAD,Canadian dollar,International,0
+8,Channel Islands,Channel Islands,,,Europe,Northern Europe,GBP,British pound,International,1
+9,Cyprus,Cyprus,CY,CYP,Europe,Southern Europe,EUR,Euro,International,0
+10,Czech Republic,Czechia,CZ,CZE,Europe,Central Europe,CZK,Czech koruna,International,1
+11,Denmark,Denmark,DK,DNK,Europe,Northern Europe,DKK,Danish krone,International,0
+12,European Community,European Community,,,Europe,Western Europe,EUR,Euro,International,1
+13,Finland,Finland,FI,FIN,Europe,Northern Europe,EUR,Euro,International,0
+14,France,France,FR,FRA,Europe,Western Europe,EUR,Euro,International,0
+15,Germany,Germany,DE,DEU,Europe,Western Europe,EUR,Euro,International,0
+16,Greece,Greece,GR,GRC,Europe,Southern Europe,EUR,Euro,International,0
+17,Hong Kong,Hong Kong,HK,HKG,Asia,Eastern Asia,HKD,Hong Kong dollar,International,0
+18,Iceland,Iceland,IS,ISL,Europe,Northern Europe,ISK,Icelandic króna,International,0
+19,EIRE,Ireland,IE,IRL,Europe,Northern Europe,EUR,Euro,International,1
+20,Israel,Israel,IL,ISR,Asia,Western Asia,ILS,Israeli new shekel,International,0
+21,Italy,Italy,IT,ITA,Europe,Southern Europe,EUR,Euro,International,0
+22,Japan,Japan,JP,JPN,Asia,Eastern Asia,JPY,Japanese yen,International,0
+23,Lebanon,Lebanon,LB,LBN,Asia,Western Asia,LBP,Lebanese pound,International,0
+24,Lithuania,Lithuania,LT,LTU,Europe,Northern Europe,LTL,Lithuanian litas,International,1
+25,Malta,Malta,MT,MLT,Europe,Southern Europe,EUR,Euro,International,0
+26,Netherlands,Netherlands,NL,NLD,Europe,Western Europe,EUR,Euro,International,0
+27,Nigeria,Nigeria,NG,NGA,Africa,Western Africa,NGN,Nigerian naira,International,0
+28,Norway,Norway,NO,NOR,Europe,Northern Europe,NOK,Norwegian krone,International,0
+29,Poland,Poland,PL,POL,Europe,Central Europe,PLN,Polish złoty,International,0
+30,Portugal,Portugal,PT,PRT,Europe,Southern Europe,EUR,Euro,International,0
+31,Saudi Arabia,Saudi Arabia,SA,SAU,Asia,Western Asia,SAR,Saudi riyal,International,0
+32,Singapore,Singapore,SG,SGP,Asia,South-Eastern Asia,SGD,Singapore dollar,International,0
+33,RSA,South Africa,ZA,ZAF,Africa,Southern Africa,ZAR,South African rand,International,1
+34,Korea,South Korea,KR,KOR,Asia,Eastern Asia,KRW,South Korean won,International,1
+35,Spain,Spain,ES,ESP,Europe,Southern Europe,EUR,Euro,International,0
+36,Sweden,Sweden,SE,SWE,Europe,Northern Europe,SEK,Swedish krona,International,0
+37,Switzerland,Switzerland,CH,CHE,Europe,Western Europe,CHF,Swiss franc,International,0
+38,Thailand,Thailand,TH,THA,Asia,South-Eastern Asia,THB,Thai baht,International,0
+39,United Arab Emirates,United Arab Emirates,AE,ARE,Asia,Western Asia,AED,United Arab Emirates dirham,International,0
+40,United Kingdom,United Kingdom,GB,GBR,Europe,Northern Europe,GBP,British pound,Domestic,0
+41,USA,United States,US,USA,Americas,North America,USD,United States dollar,International,1
+42,West Indies,West Indies,,,Americas,Caribbean,XCD,Eastern Caribbean dollar,International,1

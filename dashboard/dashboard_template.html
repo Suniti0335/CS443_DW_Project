@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Retail DW — Executive Dashboard (CS443)</title>
+<meta name="claude:search" content="Interactive executive dashboard for a mini data warehouse of a UK online gift retailer (2009–2011). Filter by year, market, region, country and product category to see KPI cards, monthly revenue trend, top international markets, category revenue with return rates, top products, new vs returning customers, RFM segments and an order-time heatmap. A BI / sales analytics dashboard built from SQLite with Plotly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+  :root{
+    --ink:#14213d; --ink2:#4a5672; --muted:#8a94a8; --line:#e6e9f0; --bg:#f4f6fa; --card:#fff;
+    --c1:#1f5eff; --c2:#00a88f; --c3:#ff7a45; --c4:#8c5cf5; --c5:#f2b705; --bad:#e5484d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"IBM Plex Sans Thai","Sarabun","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,#0d1b3e 0%,#1b2f6b 55%,#1f5eff 130%);color:#fff;padding:22px 32px 70px}
+  header .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  header h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.2px}
+  header p{margin:6px 0 0;color:#c7d2f0;font-size:13.5px}
+  .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+         padding:6px 12px;border-radius:999px;font-size:12px;color:#dfe6ff;margin:4px 0 0 6px}
+  .badge b{color:#fff}
+  .wrap{max-width:1380px;margin:-52px auto 40px;padding:0 24px}
+  .filters{background:var(--card);border-radius:14px;box-shadow:0 6px 24px rgba(20,33,61,.08);padding:14px 18px;
+           display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  .f{display:flex;flex-direction:column;gap:4px;min-width:150px}
+  .f label{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe;color:var(--ink);min-width:150px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{font:inherit;font-size:13.5px;border:0;background:#fbfcfe;padding:8px 14px;cursor:pointer;color:var(--ink2)}
+  .seg button.on{background:var(--ink);color:#fff}
+  .reset{margin-left:auto;font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;cursor:pointer;color:var(--ink2)}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:16px 0}
+  .kpi{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(20,33,61,.05);position:relative;overflow:hidden}
+  .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--c1))}
+  .kpi .t{font-size:12px;color:var(--muted);font-weight:600}
+  .kpi .v{font-size:25px;font-weight:700;margin-top:6px;letter-spacing:-.3px}
+  .kpi .s{font-size:12px;color:var(--ink2);margin-top:4px}
+  .up{color:var(--c2);font-weight:600}.down{color:var(--bad);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+  .card{background:var(--card);border-radius:14px;padding:14px 16px 6px;box-shadow:0 2px 10px rgba(20,33,61,.05);min-width:0}
+  .card h3{margin:2px 0 0;font-size:15px}
+  .card .q{font-size:12px;color:var(--muted);margin:3px 0 4px}
+  .card .q b{color:var(--c1)}
+  .s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}
+  .chart{height:330px}
+  .insights{background:var(--card);border-radius:14px;padding:18px 22px;margin-top:14px;box-shadow:0 2px 10px rgba(20,33,61,.05)}
+  .insights h2{font-size:17px;margin:0 0 10px}
+  .ins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .in{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55}
+  .in .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:6px;background:#eef3ff;color:var(--c1)}
+  .in b{color:var(--ink)}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin:18px 0 30px;line-height:1.6}
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.ins{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Online Retail Mini Data Warehouse — Executive Dashboard</h1>
+      <p>ร้านค้าปลีกออนไลน์ของขวัญ (UK) · ธ.ค. 2009 – 9 ธ.ค. 2011 · ยอดขายสินค้า (ไม่รวมค่าส่ง/ค่าธรรมเนียม) · CS443 Data Warehousing</p>
+    </div>
+    <div id="meta"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="filters">
+    <div class="f"><label>ปี (Year)</label><select id="fYear"></select></div>
+    <div class="f"><label>ตลาด (Market)</label><select id="fMkt"></select></div>
+    <div class="f"><label>ภูมิภาค (Region)</label><select id="fRegion"></select></div>
+    <div class="f"><label>ประเทศ (Country)</label><select id="fCountry"></select></div>
+    <div class="f"><label>หมวดสินค้า (Category)</label><select id="fCat"></select></div>
+    <div class="f"><label>สกุลเงิน</label><div class="seg" id="fCcy"><button data-v="GBP" class="on">£ GBP</button><button data-v="USD">$ USD</button></div></div>
+    <button class="reset" id="reset">↺ ล้างตัวกรอง</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card s8"><h3>แนวโน้มยอดขายรายเดือน</h3><div class="q"><b>BQ1</b> เดือนไหนพีค และโตกว่าปีก่อนหรือไม่ · เส้นประ = เดือนเดียวกันปีก่อน · เส้นเทา = อัตรา USD/GBP</div><div id="cTrend" class="chart"></div></div>
+    <div class="card s4"><h3>ตลาดต่างประเทศ Top 12</h3><div class="q"><b>BQ2</b> ประเทศใดสร้างรายได้สูงสุด (ไม่รวม UK)</div><div id="cCountry" class="chart"></div></div>
+
+    <div class="card s7"><h3>รายได้และอัตราคืนสินค้าตามหมวด</h3><div class="q"><b>BQ3 · BQ5</b> แท่ง = รายได้ · จุด = % มูลค่าที่ถูกยกเลิก/คืน</div><div id="cCat" class="chart"></div></div>
+    <div class="card s5"><h3>สินค้าขายดี Top 10</h3><div class="q"><b>BQ3</b> สินค้าตัวทำรายได้หลัก (ตามตัวกรองปี/ประเทศ/หมวด)</div><div id="cProd" class="chart"></div></div>
+
+    <div class="card s7"><h3>ลูกค้าใหม่ vs ลูกค้าเดิมรายเดือน</h3><div class="q"><b>BQ4</b> ลูกค้าที่กลับมาซื้อซ้ำคือฐานรายได้หลักหรือไม่ (ลูกค้าลงทะเบียน)</div><div id="cCust" class="chart"></div></div>
+    <div class="card s5"><h3>กลุ่มลูกค้า (RFM + K-Means)</h3><div class="q"><b>BQ4</b> สัดส่วนรายได้ตามกลุ่มลูกค้า · ทั้งช่วงข้อมูล</div><div id="cSeg" class="chart"></div></div>
+
+    <div class="card s12"><h3>ช่วงเวลาที่ลูกค้าสั่งซื้อ (จำนวนออเดอร์)</h3><div class="q"><b>BQ6</b> วันและชั่วโมงที่มีออเดอร์มากที่สุด — ใช้วางกำลังคนและเวลาส่งแคมเปญ</div><div id="cHeat" class="chart" style="height:300px"></div></div>
+  </div>
+
+  <div class="insights">
+    <h2>Insight และข้อเสนอแนะต่อผู้บริหาร</h2>
+    <div class="ins" id="ins"></div>
+  </div>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const rows = k => D[k].rows.map(r => Object.fromEntries(D[k].cols.map((c,i)=>[c,r[i]])));
+const CUBE = rows("cube"), ORD = rows("orders"), PROD = rows("prod"), HEAT = rows("heat"), SEG = rows("seg"), FX = rows("fx"), CUST = rows("cust");
+const S = {year:"All", mkt:"All", region:"All", country:"All", cat:"All", ccy:"GBP"};
+const PAL = ["#1f5eff","#00a88f","#ff7a45","#8c5cf5","#f2b705","#e5484d","#2bb5d9","#6b7a99"];
+const fmtM = v => (S.ccy==="GBP"?"£":"$") + (Math.abs(v)>=1e6 ? (v/1e6).toFixed(2)+"M" : Math.abs(v)>=1e3 ? (v/1e3).toFixed(1)+"K" : v.toFixed(0));
+const fmtN = v => v.toLocaleString("en-US",{maximumFractionDigits:0});
+const sum = (a,f) => a.reduce((s,x)=>s+(f(x)||0),0);
+const uniq = a => [...new Set(a)];
+const cfg = {displayModeBar:false, responsive:true};
+const baseLayout = (extra={}) => Object.assign({margin:{l:50,r:20,t:10,b:40}, font:{family:'"IBM Plex Sans Thai","Sarabun",sans-serif',size:12,color:"#4a5672"},
+  paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)", xaxis:{gridcolor:"#eef1f6",zeroline:false}, yaxis:{gridcolor:"#eef1f6",zeroline:false},
+  legend:{orientation:"h",y:1.12,x:0}, hoverlabel:{font:{family:"IBM Plex Sans Thai"}}}, extra);
+
+const countryMeta = {}; CUBE.forEach(r => countryMeta[r.country] = {region:r.region, mkt:r.mkt});
+function countryOK(c){ const m = countryMeta[c] || {};
+  return (S.mkt==="All"||m.mkt===S.mkt) && (S.region==="All"||m.region===S.region) && (S.country==="All"||c===S.country); }
+const yOf = ym => +ym.slice(0,4);
+const yearOK = ym => S.year==="All" || yOf(ym)==+S.year;
+const val = r => S.ccy==="GBP" ? r.rev : r.usd;
+
+function fillSelect(id, opts, cur){ const el=document.getElementById(id);
+  el.innerHTML = opts.map(o=>`<option value="${o.v}" ${o.v==cur?"selected":""}>${o.t}</option>`).join(""); }
+function initFilters(){
+  fillSelect("fYear",[{v:"All",t:"ทั้งหมด (2009–2011)"},{v:"2010",t:"2010"},{v:"2011",t:"2011 (ถึง 9 ธ.ค.)"},{v:"2009",t:"2009 (ธ.ค.)"}],S.year);
+  fillSelect("fMkt",[{v:"All",t:"ทั้งหมด"},{v:"Domestic",t:"ในประเทศ (UK)"},{v:"International",t:"ต่างประเทศ"}],S.mkt);
+  const regs = uniq(CUBE.filter(r=>S.mkt==="All"||r.mkt===S.mkt).map(r=>r.region)).sort();
+  if(!regs.includes(S.region)) S.region="All";
+  fillSelect("fRegion",[{v:"All",t:"ทั้งหมด"}].concat(regs.map(r=>({v:r,t:r}))),S.region);
+  const cs = uniq(CUBE.map(r=>r.country)).filter(c=>{const m=countryMeta[c];return (S.mkt==="All"||m.mkt===S.mkt)&&(S.region==="All"||m.region===S.region)}).sort();
+  if(!cs.includes(S.country)) S.country="All";
+  fillSelect("fCountry",[{v:"All",t:"ทั้งหมด"}].concat(cs.map(c=>({v:c,t:c}))),S.country);
+  const cats = uniq(CUBE.map(r=>r.cat)).sort();
+  fillSelect("fCat",[{v:"All",t:"ทุกหมวด"}].concat(cats.map(c=>({v:c,t:c}))),S.cat);
+}
+["fYear","fMkt","fRegion","fCountry","fCat"].forEach(id=>document.getElementById(id).addEventListener("change",e=>{
+  const k={fYear:"year",fMkt:"mkt",fRegion:"region",fCountry:"country",fCat:"cat"}[id]; S[k]=e.target.value; initFilters(); render(); }));
+document.querySelectorAll("#fCcy button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#fCcy button").forEach(x=>x.classList.remove("on"));b.classList.add("on");S.ccy=b.dataset.v;render();});
+document.getElementById("reset").onclick=()=>{Object.assign(S,{year:"All",mkt:"All",region:"All",country:"All",cat:"All"});initFilters();render();};
+
+function render(){
+  const cube = CUBE.filter(r=>countryOK(r.country)&&(S.cat==="All"||r.cat===S.cat));
+  const cubeY = cube.filter(r=>yearOK(r.ym));
+  const ord = ORD.filter(r=>countryOK(r.country));
+  const ordY = ord.filter(r=>yearOK(r.ym));
+  // ---- KPIs ----
+  const rev = sum(cubeY,val), ret = sum(cubeY,r=>S.ccy==="GBP"?r.ret:r.ret*(r.usd/(r.rev||1)));
+  const orders = sum(ordY,r=>r.orders), gross = sum(ordY,r=>r.gross);
+  const cust = sum(CUST.filter(r=>countryOK(r.country)&&String(r.y)===String(S.year)),r=>r.customers);
+  const intl = sum(cubeY.filter(r=>r.mkt==="International"),val);
+  // YoY on same months (Jan-Nov) when a full year is selected
+  let yoy="";
+  if(S.year==="2011"||S.year==="2010"){ const y=+S.year, cur=sum(cube.filter(r=>yOf(r.ym)===y&&+r.ym.slice(5)<=11),val),
+        prev=sum(cube.filter(r=>yOf(r.ym)===y-1&&+r.ym.slice(5)<=11),val);
+    if(prev>0){const g=100*(cur-prev)/prev; yoy=`<span class="${g>=0?"up":"down"}">${g>=0?"▲":"▼"} ${g.toFixed(1)}%</span> vs ${y-1} (ม.ค.–พ.ย.)`;} }
+  const K = [
+    {t:"รายได้สุทธิ (สินค้า)", v:fmtM(rev), s:yoy||`${S.year==="All"?"ทุกปี":"ปี "+S.year}`, a:"var(--c1)"},
+    {t:"จำนวนออเดอร์", v:fmtN(orders), s:"ใบแจ้งหนี้ขาย (ไม่กรองตามหมวด)", a:"var(--c4)"},
+    {t:"ลูกค้าที่ซื้อ (ลงทะเบียน)", v:fmtN(cust), s:"ลูกค้าไม่ซ้ำในช่วงที่เลือก", a:"var(--c2)"},
+    {t:"มูลค่าเฉลี่ยต่อออเดอร์", v:"£"+fmtN(orders?gross/orders:0), s:"AOV (GBP, รวมทุกบรรทัด)", a:"var(--c5)"},
+    {t:"อัตราการยกเลิก/คืน", v:(rev?100*ret/rev:0).toFixed(2)+"%", s:"มูลค่าคืน ÷ รายได้", a:"var(--bad)"},
+    {t:"สัดส่วนตลาดต่างประเทศ", v:(rev?100*intl/rev:0).toFixed(1)+"%", s:"ของรายได้ในตัวกรอง", a:"var(--c3)"}];
+  document.getElementById("kpis").innerHTML = K.map(k=>`<div class="kpi" style="--accent:${k.a}"><div class="t">${k.t}</div><div class="v">${k.v}</div><div class="s">${k.s}</div></div>`).join("");
+
+  // ---- Trend ----
+  const yms = uniq(CUBE.map(r=>r.ym)).sort();
+  const byM = {}; cube.forEach(r=>byM[r.ym]=(byM[r.ym]||0)+val(r));
+  const show = yms.filter(yearOK);
+  const prevYm = ym => (yOf(ym)-1)+ym.slice(4);
+  const fxm = Object.fromEntries(FX.map(r=>[r.ym,r.usd_per_gbp]));
+  Plotly.react("cTrend",[
+    {x:show,y:show.map(m=>byM[m]||0),type:"bar",name:"รายได้",marker:{color:show.map(m=>["09","10","11"].includes(m.slice(5))?"#1f5eff":"#9db7ff")},hovertemplate:"%{x}<br>%{y:,.0f}<extra></extra>"},
+    {x:show,y:show.map(m=>byM[prevYm(m)]??null),type:"scatter",mode:"lines",name:"ปีก่อน",line:{color:"#ff7a45",dash:"dot",width:2},hovertemplate:"ปีก่อน %{y:,.0f}<extra></extra>"},
+    {x:show,y:show.map(m=>fxm[m]),type:"scatter",mode:"lines",name:"USD/GBP",yaxis:"y2",line:{color:"#b6bdcc",width:1.5},hovertemplate:"USD/GBP %{y:.3f}<extra></extra>"}
+  ], baseLayout({yaxis:{gridcolor:"#eef1f6",tickformat:"~s",title:{text:S.ccy}},yaxis2:{overlaying:"y",side:"right",showgrid:false,range:[1.3,1.8],tickformat:".2f"},
+    xaxis:{type:"category",tickangle:-45},bargap:.25,margin:{l:55,r:50,t:10,b:55}}),cfg);
+
+  // ---- Countries (international) ----
+  const byC = {}; cubeY.filter(r=>r.mkt==="International").forEach(r=>byC[r.country]=(byC[r.country]||0)+val(r));
+  const topC = Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,12).reverse();
+  Plotly.react("cCountry",[{y:topC.map(x=>x[0]),x:topC.map(x=>x[1]),type:"bar",orientation:"h",
+    marker:{color:topC.map((x,i)=>i>=topC.length-3?"#00a88f":"#7fd6c8")},text:topC.map(x=>fmtM(x[1])),textposition:"outside",cliponaxis:false,hovertemplate:"%{y}: %{x:,.0f}<extra></extra>"}],
+    baseLayout({margin:{l:10,r:50,t:5,b:30},xaxis:{gridcolor:"#eef1f6",tickformat:"~s"},yaxis:{automargin:true}}),cfg);
+
+  // ---- Category revenue + return rate ----
+  const cubeYC = CUBE.filter(r=>countryOK(r.country)&&yearOK(r.ym));
+  const catAgg = {}; cubeYC.forEach(r=>{const c=catAgg[r.cat]||(catAgg[r.cat]={rev:0,ret:0,v:0}); c.rev+=r.rev; c.ret+=r.ret; c.v+=val(r);});
+  const cats = Object.entries(catAgg).sort((a,b)=>b[1].v-a[1].v);
+  Plotly.react("cCat",[
+    {x:cats.map(c=>c[0]),y:cats.map(c=>c[1].v),type:"bar",name:"รายได้",marker:{color:cats.map(c=>S.cat==="All"||c[0]===S.cat?"#1f5eff":"#d5def5")},hovertemplate:"%{x}<br>%{y:,.0f}<extra></extra>"},
+    {x:cats.map(c=>c[0]),y:cats.map(c=>c[1].rev?100*c[1].ret/c[1].rev:0),type:"scatter",mode:"markers+lines",name:"% คืนสินค้า",yaxis:"y2",
+     marker:{size:9,color:"#e5484d"},line:{color:"rgba(229,72,77,.35)",width:1},hovertemplate:"%{y:.2f}%<extra></extra>"}],
+    baseLayout({yaxis:{gridcolor:"#eef1f6",tickformat:"~s"},yaxis2:{overlaying:"y",side:"right",showgrid:false,ticksuffix:"%",rangemode:"tozero"},xaxis:{tickangle:-25},margin:{l:50,r:45,t:10,b:90}}),cfg);
+
+  // ---- Top products ----
+  const pr = {}; PROD.filter(r=>countryOK(r.country)&&(S.year==="All"||String(r.y)===S.year)&&(S.cat==="All"||r.cat===S.cat))
+    .forEach(r=>{const p=pr[r.code]||(pr[r.code]={name:r.name,rev:0}); p.rev+=r.rev;});
+  const topP = Object.values(pr).sort((a,b)=>b.rev-a.rev).slice(0,10).reverse();
+  const k = S.ccy==="GBP"?1:(sum(cubeY,r=>r.usd)/(sum(cubeY,r=>r.rev)||1));
+  Plotly.react("cProd",[{y:topP.map(p=>p.name.length>28?p.name.slice(0,27)+"…":p.name),x:topP.map(p=>p.rev*k),type:"bar",orientation:"h",
+    marker:{color:"#8c5cf5"},text:topP.map(p=>fmtM(p.rev*k)),textposition:"outside",cliponaxis:false,customdata:topP.map(p=>p.name),hovertemplate:"%{customdata}<br>%{x:,.0f}<extra></extra>"}],
+    baseLayout({margin:{l:10,r:55,t:5,b:30},xaxis:{gridcolor:"#eef1f6",tickformat:"~s"},yaxis:{tickfont:{size:11},automargin:true}}),cfg);
+
+  // ---- New vs returning ----
+  const cm = {}; ordY.forEach(r=>{const c=cm[r.ym]||(cm[r.ym]={n:0,c:0}); c.n+=r.new_customers; c.c+=r.customers;});
+  const cmK = Object.keys(cm).sort().filter(m=>m>="2010-01");
+  Plotly.react("cCust",[
+    {x:cmK,y:cmK.map(m=>cm[m].c-cm[m].n),type:"bar",name:"ลูกค้าเดิม (ซื้อซ้ำ)",marker:{color:"#00a88f"}},
+    {x:cmK,y:cmK.map(m=>cm[m].n),type:"bar",name:"ลูกค้าใหม่",marker:{color:"#f2b705"}}],
+    baseLayout({barmode:"stack",xaxis:{type:"category",tickangle:-45},bargap:.2}),cfg);
+
+  // ---- Segments ----
+  Plotly.react("cSeg",[{labels:SEG.map(s=>s.segment),values:SEG.map(s=>s.revenue_gbp),type:"pie",hole:.55,sort:false,
+    marker:{colors:["#1f5eff","#00a88f","#ff7a45","#b6bdcc"]},textinfo:"percent",customdata:SEG.map(s=>s.customers),
+    hovertemplate:"%{label}<br>£%{value:,.0f} · %{customdata:,} ราย<extra></extra>"}],
+    baseLayout({margin:{l:10,r:10,t:10,b:10},legend:{orientation:"v",x:1,y:.5},
+      annotations:[{text:"รายได้<br>ตามกลุ่ม",showarrow:false,font:{size:13,color:"#14213d"}}]}),cfg);
+
+  // ---- Heatmap ----
+  const hz = Array.from({length:7},()=>Array(24).fill(0));
+  HEAT.filter(r=>countryOK(r.country)&&(S.year==="All"||String(r.y)===S.year)).forEach(r=>hz[r.dow-1][r.h]+=r.orders);
+  const hrs=[...Array(24).keys()].filter(h=>h>=6&&h<=21);
+  Plotly.react("cHeat",[{z:hz.map(r=>hrs.map(h=>r[h])),x:hrs.map(h=>String(h).padStart(2,"0")+":00"),y:["จันทร์","อังคาร","พุธ","พฤหัสฯ","ศุกร์","เสาร์","อาทิตย์"],
+    type:"heatmap",colorscale:[[0,"#f4f6fa"],[.3,"#9db7ff"],[1,"#0d1b3e"]],hovertemplate:"%{y} %{x}<br>%{z:,} ออเดอร์<extra></extra>",colorbar:{thickness:10}}],
+    baseLayout({margin:{l:60,r:20,t:10,b:40},yaxis:{autorange:"reversed"}}),cfg);
+}
+
+function staticParts(){
+  const m = D.meta;
+  document.getElementById("meta").innerHTML =
+    `<span class="badge">fact_sales <b>${fmtN(m.fact_rows)}</b> แถว</span><span class="badge">fact_returns <b>${fmtN(m.return_rows)}</b></span>`+
+    `<span class="badge">Reconciliation <b>${m.recon_pass} PASS</b></span><span class="badge">Quarantine <b>${fmtN(m.quarantined)}</b></span>`;
+  document.getElementById("ins").innerHTML = (D.insights||[]).map(i=>`<div class="in"><span class="tag">${i.tag}</span><br>${i.text}</div>`).join("");
+  document.getElementById("foot").innerHTML = `แหล่งข้อมูล: UCI Online Retail II (Chen, 2019, CC BY 4.0) · mledoze/countries (ODbL) · Federal Reserve H.10 via datasets/exchange-rates (PDDL)<br>สร้างจาก SQLite data warehouse เมื่อ ${m.generated} · ข้อมูลปี 2009 มีเฉพาะ ธ.ค. และปี 2011 ถึงวันที่ 9 ธ.ค.`;
+}
+initFilters(); staticParts(); render();
+</script>
+</body>
+</html>

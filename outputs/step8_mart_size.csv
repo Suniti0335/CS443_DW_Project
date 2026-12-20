@@ -1,0 +1,5 @@
+﻿object,type,rows,query_ms,reduction_vs_fact
+fact_sales (grain: invoice line),Fact table,1007861,569.7,1.0x
+agg_sales_month_country_category,Aggregate table,5265,2.5,191.4x
+vw_mart_sales_monthly,Data mart (view),4657,,216.4x
+vw_mart_customer,Data mart (view),5869,,171.7x

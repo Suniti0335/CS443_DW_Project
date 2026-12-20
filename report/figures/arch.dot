@@ -1,0 +1,19 @@
+digraph G { rankdir=LR; graph[fontname="TH Sarabun New",fontsize=20,nodesep=0.35,ranksep=0.5,bgcolor=white];
+node[shape=box,style="rounded,filled",fontname="Helvetica",fontsize=11,color="#c9d3ea",fillcolor="#f4f7ff"];
+edge[color="#6b7a99",arrowsize=.7];
+subgraph cluster_s{label="Data Sources";fontname="Helvetica-Bold";fontsize=12;color="#dfe4ee";style=rounded;
+ s1[label="S1 online_retail_II.xlsx\n(2 sheets, 1.07M rows)",fillcolor="#e8f0ff"];
+ s2[label="S2 countries.json\n(250 countries)",fillcolor="#e6f7f3"];
+ s3[label="S3 fx_daily.csv\n(274k FX rates)",fillcolor="#fff1e8"];
+ r[label="Reference (group-made)\ncountry mapping, category rules",fillcolor="#f3f3f3",style="rounded,filled,dashed"];}
+subgraph cluster_st{label="Staging Area";fontname="Helvetica-Bold";fontsize=12;color="#dfe4ee";style=rounded;
+ stg[label="stg_retail_sales\nstg_country\nstg_fx_rate\n(+ source_system, batch_id)"];}
+subgraph cluster_t{label="Transform & DQ";fontname="Helvetica-Bold";fontsize=12;color="#dfe4ee";style=rounded;
+ dq[label="13 DQ rules\nSCD1 / SCD2 merge\nSurrogate key lookup\nFX conversion"];
+ ql[label="dq_log\nquarantine_sales",fillcolor="#ffecec"];}
+subgraph cluster_dw{label="Data Warehouse (Galaxy schema, SQLite)";fontname="Helvetica-Bold";fontsize=12;color="#dfe4ee";style=rounded;
+ dw[label="fact_sales  |  fact_returns\ndim_date, dim_time, dim_customer (SCD2)\ndim_product, dim_country",fillcolor="#e8f0ff"];}
+subgraph cluster_m{label="Presentation";fontname="Helvetica-Bold";fontsize=12;color="#dfe4ee";style=rounded;
+ mart[label="Data marts (views)\nAggregate table"]; olap[label="13 OLAP queries"]; dash[label="HTML Dashboard\n+ Insight",fillcolor="#e6f7f3"];}
+s1->stg; s2->stg; s3->stg; r->dq; stg->dq; dq->ql; dq->dw; dw->mart; mart->olap; mart->dash; dw->olap;
+}

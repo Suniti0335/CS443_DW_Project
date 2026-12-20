@@ -1,0 +1,10 @@
+tbl,n
+fact_sales,1007861
+fact_returns,19066
+dim_customer,5953
+dim_product,4755
+dim_country,43
+dim_date,762
+dim_time,1441
+quarantine_sales,6109
+agg_sales_month_country_category,5265

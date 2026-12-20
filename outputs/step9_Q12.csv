@@ -1,0 +1,8 @@
+﻿day_of_week,day_name,morning_06_12,afternoon_12_17,evening_17_22,total_orders,avg_order_value_gbp
+1,Monday,2154,3986,205,6345,564.5
+2,Tuesday,2508,4335,411,7254,550.3
+3,Wednesday,2451,4527,207,7185,485.5
+4,Thursday,2472,4596,1220,8287,506.2
+5,Friday,2360,3533,196,6089,516.3
+6,Saturday,7,23,0,30,326.8
+7,Sunday,1381,3451,3,4835,372.1

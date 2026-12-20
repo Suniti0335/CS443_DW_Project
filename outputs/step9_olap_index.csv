@@ -1,0 +1,14 @@
+﻿query,title,olap_operation,answers,result_rows
+Q01,Revenue roll-up Year > Quarter > Month (with subtotals),Roll-up,BQ1,38
+Q02,Monthly revenue with MoM / YoY growth and running total,Window function,BQ1,25
+Q03,International markets: drill-down Region > Subregion > Country (2011),Drill-down,BQ2,15
+Q04,"Country growth 2010 vs 2011, same period Jan-Nov (pivot by year)",Pivot,BQ2,11
+Q05,Category x Year revenue matrix (pivot),Pivot,BQ3,11
+Q06,Product Pareto: top products & cumulative share (2011),Slice + Window function,BQ3,15
+Q07,Dice: Q4-2011 x EU-member markets x Christmas/Candles/Decor categories,Dice,"BQ2, BQ3",18
+Q08,New vs returning customers by month + revenue share (cohort),Drill-down + Window function,BQ4,24
+Q09,Customer concentration: revenue by customer decile (NTILE),Window function,BQ4,10
+Q10,Return (cancellation) rate by merchandise category - drill-across two facts,Drill-across (Galaxy),BQ5,11
+Q11,Merchandise return rate by country (min £50k sales),Slice + Drill-across,BQ5,11
+Q12,When do orders arrive? Day-of-week x day-part pivot (orders),Pivot,BQ6,7
+Q13,Currency view: international revenue in GBP vs USD by quarter (FX effect),Roll-up + Window function,BQ2,9

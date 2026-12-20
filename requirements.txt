@@ -1,0 +1,6 @@
+pandas>=2.2
+numpy
+openpyxl            # Excel reader (fallback)
+python-calamine     # optional: fast Excel reader (~10x faster)
+scikit-learn        # optional: K-Means in the data-mining challenge (falls back to quantile RFM)
+jupyter

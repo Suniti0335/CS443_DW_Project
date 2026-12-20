@@ -1,0 +1,16 @@
+﻿region,subregion,country_name,currency_code,revenue_gbp,revenue_usd,customers,share_of_intl_pct
+Europe,Western Europe,Netherlands,EUR,275135.0,440520.0,8,19.01
+Europe,Northern Europe,Ireland,EUR,261168.0,418945.0,4,18.04
+Europe,Western Europe,Germany,EUR,192137.0,307641.0,93,13.27
+Europe,Western Europe,France,EUR,175963.0,281452.0,85,12.16
+Oceania,Australia and New Zealand,Australia,AUD,137138.0,220530.0,12,9.47
+Europe,Southern Europe,Spain,EUR,54003.0,86227.0,29,3.73
+Europe,Western Europe,Switzerland,CHF,51841.0,82981.0,22,3.58
+Europe,Western Europe,Belgium,EUR,35327.0,56700.0,27,2.44
+Europe,Northern Europe,Sweden,SEK,32995.0,52923.0,8,2.28
+Asia,Eastern Asia,Japan,JPY,29711.0,47688.0,8,2.05
+Europe,Northern Europe,Norway,NOK,28668.0,45591.0,10,1.98
+Europe,Southern Europe,Portugal,EUR,24903.0,39619.0,18,1.72
+Europe,Northern Europe,Channel Islands,GBP,19684.0,31706.0,8,1.36
+Europe,Northern Europe,Finland,EUR,17692.0,28426.0,12,1.22
+Europe,Northern Europe,Denmark,DKK,17074.0,27217.0,9,1.18

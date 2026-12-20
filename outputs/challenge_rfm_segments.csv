@@ -1,0 +1,5 @@
+﻿segment,customers,median_recency_days,median_orders,median_spend_gbp,revenue_gbp,revenue_share_pct
+Champions (VIP),1197,17.0,13.0,4966.92,12593107.0,73.5
+New / Promising,1261,24.0,3.0,732.07,1077387.0,6.3
+At risk (lapsing),1448,186.0,4.0,1453.035,2828768.0,16.5
+Lost / One-off,1963,403.0,1.0,277.93,625394.0,3.7

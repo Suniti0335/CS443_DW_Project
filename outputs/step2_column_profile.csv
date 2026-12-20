@@ -1,0 +1,20 @@
+﻿source,format,column,dtype,non_null,nulls,distinct,example
+online_retail_II.xlsx,Excel,Invoice,object,1067371,0,53628,489434
+online_retail_II.xlsx,Excel,StockCode,object,1067371,0,5305,85048
+online_retail_II.xlsx,Excel,Description,object,1062989,4382,5698,15CM CHRISTMAS GLASS BALL 20 LIGHTS
+online_retail_II.xlsx,Excel,Quantity,int64,1067371,0,1057,12
+online_retail_II.xlsx,Excel,InvoiceDate,datetime64[us],1067371,0,47635,2009-12-01 07:45:00
+online_retail_II.xlsx,Excel,Price,float64,1067371,0,2807,6.95
+online_retail_II.xlsx,Excel,Customer ID,float64,824364,243007,5942,13085.0
+online_retail_II.xlsx,Excel,Country,str,1067371,0,43,United Kingdom
+countries.json,JSON,name.common,str,250,0,250,Aruba
+countries.json,JSON,cca2,str,250,0,250,AW
+countries.json,JSON,cca3,str,250,0,250,ABW
+countries.json,JSON,region,str,250,0,6,Americas
+countries.json,JSON,subregion,str,245,5,24,Caribbean
+countries.json,JSON,currencies,str,246,4,163,AWG
+countries.json,JSON,capital,str,245,5,244,Oranjestad
+countries.json,JSON,area,float64,250,0,249,180.0
+fx_daily.csv,CSV,Date,str,274691,0,14595,1971-01-04
+fx_daily.csv,CSV,Country,str,274691,0,22,Australia
+fx_daily.csv,CSV,Exchange rate,str,263511,11180,77149,0.8987

@@ -1,0 +1,11 @@
+source_country_name,json_common_name,override_country_name,override_region,override_subregion,override_currency_code,mapping_note
+EIRE,Ireland,,,,,Retail data uses the Irish-language name EIRE
+RSA,South Africa,,,,,Abbreviation for Republic of South Africa
+USA,United States,,,,,Abbreviation
+Korea,South Korea,,,,,Ambiguous name; Seoul-based customers so mapped to South Korea
+Czech Republic,Czechia,,,,,Country renamed Czechia in 2016 (JSON uses current name)
+Lithuania,Lithuania,,,,LTL,JSON currency is EUR (adopted 2015) but in 2009-2011 Lithuania used the litas (LTL)
+Channel Islands,,Channel Islands,Europe,Northern Europe,GBP,Not a single country in JSON (Jersey/Guernsey are separate); grouped manually
+European Community,,European Community,Europe,Western Europe,EUR,Trading-bloc label not a country; kept as its own member with EUR
+West Indies,,West Indies,Americas,Caribbean,XCD,Regional label not a country; East Caribbean dollar assumed
+Unspecified,,,,,,No country given -> Unknown member (key -1)

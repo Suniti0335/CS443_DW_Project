@@ -1,0 +1,4 @@
+﻿source,file,format,rows,columns,period,exact_duplicate_rows,join_key
+S1 Online Retail II,online_retail_II.xlsx,Excel (2 sheets),1067371,8,2009-12-01 to 2011-12-09,34335,"Country, InvoiceDate, StockCode, Customer ID"
+S2 World countries (mledoze),countries.json,JSON (nested),250,24,current snapshot,0,name.common -> Country; currencies -> FX
+S3 FRB H.10 exchange rates,fx_daily.csv,CSV,274691,3,1971-01-04 to 2026-12-11,0,Date + currency (via country)

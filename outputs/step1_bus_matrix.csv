@@ -1,0 +1,3 @@
+﻿Business process / Fact,dim_date,dim_time,dim_customer,dim_product,dim_country
+Sales (invoice line),✓,✓,✓,✓,✓
+Returns / Cancellations (credit-note line),✓,✓,✓,✓,✓

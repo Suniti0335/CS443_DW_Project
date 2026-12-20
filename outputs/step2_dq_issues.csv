@@ -1,0 +1,18 @@
+﻿source,column,dq_dimension,issue_found,count,unit
+S1,Invoice,Uniqueness,ใบแจ้งหนี้ช่วง 1–9 ธ.ค. 2010 ซ้ำกันทั้ง 2 ชีต,1088,invoices
+S1,ทุกคอลัมน์,Uniqueness,แถวซ้ำทุกคอลัมน์ (exact duplicate),34335,rows
+S1,Customer ID,Completeness,ไม่มีรหัสลูกค้า (guest),243007,rows
+S1,Customer ID,Consistency,เก็บเป็นทศนิยม เช่น 13085.0 แทนรหัสข้อความ,824364,rows
+S1,Description,Completeness,ไม่มีชื่อสินค้า,4382,rows
+S1,Description,Consistency,มีช่องว่างหัว/ท้าย หรือเว้นวรรคซ้อน,247910,rows
+S1,StockCode/Description,Consistency,รหัสสินค้าเดียวมีหลายชื่อ,1232,stock codes
+S1,Price,Validity,ราคา ≤ 0 (ของแถม/ปรับยอด/หนี้สูญ),6207,rows
+S1,Quantity,Consistency,จำนวนติดลบแต่ไม่ใช่ใบยกเลิก (C),3457,rows
+S1,Invoice,Integrity,ใบยกเลิก/คืนสินค้า (ขึ้นต้น C) ปนกับยอดขาย,19494,rows
+S1,StockCode,Validity,"รหัสที่ไม่ใช่สินค้า (POST, DOT, M, BANK CHARGES, TEST…) ",5935,rows
+S1,Quantity,Accuracy,"ออเดอร์ผิดปกติ ≥10,000 ชิ้น (ยกเลิกทันที)",15,rows
+S1,Country,Consistency,"ชื่อประเทศไม่ตรงมาตรฐาน (EIRE, RSA, USA, Unspecified …)",21198,rows
+S2,currencies,Accuracy,สกุลเงินเป็นค่าปัจจุบัน (เช่น Lithuania = EUR แต่ปี 2011 ใช้ LTL),1,countries
+S2,name.common,Consistency,ชื่อประเทศสมัยใหม่ต่างจากข้อมูลขาย (Czechia vs Czech Republic),9,names
+S3,Exchange rate,Completeness,ไม่มีอัตราแลกเปลี่ยนวันหยุด/ค่าว่างในช่วงที่ใช้,442,rows (in window)
+S3,Country,Consistency,ใช้ชื่อประเทศ/‘Euro’ แทนรหัสสกุลเงิน ISO,22,labels

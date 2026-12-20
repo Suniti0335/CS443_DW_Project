@@ -1,0 +1,14 @@
+﻿rule_id,rule_name,dq_dimension,action_taken,rows_affected,rationale
+R01,Invoice already loaded in previous batch (cross-sheet overlap),Uniqueness,DROP,22523,ทั้ง 2 ชีตมีใบแจ้งหนี้ 1–9 ธ.ค. 2010 ชุดเดียวกัน ถ้าไม่ตัดออกยอดขายช่วงนั้นจะนับซ้ำ 2 เท่า
+R02,Exact duplicate invoice line (all columns identical),Uniqueness,DROP,11812,แถวที่เหมือนกันทุกค่าในใบเดียวกันเป็นการบันทึกซ้ำของระบบ เก็บไว้แถวแรก
+R03,"Test, manual adjustment or bad-debt codes (TEST*, ADJUST*, B)",Validity,QUARANTINE,93,ไม่ใช่การขายจริง (ทดสอบระบบ/ตัดหนี้สูญ) กักไว้ให้ฝ่ายบัญชีตรวจ ไม่ให้ปนรายได้
+R04,Unit price <= 0,Validity,QUARANTINE,6011,ราคาศูนย์/ติดลบเป็นของแถม ปรับสต็อก หรือคีย์ผิด ไม่มีรายได้จริง จึงกักไว้แทนการลบเพื่อให้ตรวจย้อนได้
+R05,Quantity sign inconsistent with document type,Consistency,QUARANTINE,1,ใบขายต้องมีจำนวนบวก ใบยกเลิกต้องติดลบ ถ้าขัดกันไม่รู้ว่าเป็นขายหรือคืน
+R06,"Bulk order >= 10,000 units with an exact reversing credit note",Accuracy,QUARANTINE,4,"เช่น 80,995 ชิ้นแล้วยกเลิกทั้งหมดในไม่กี่นาที ถ้าโหลดจะทำให้ยอดขายรายวัน/สินค้าเพี้ยนรุนแรง"
+R07,Credit note lines (Invoice starts with 'C') routed to fact_returns,Integrity,ROUTE,19066,การยกเลิกเป็นกระบวนการธุรกิจคนละแบบกับการขาย แยกเป็น fact_returns (Galaxy) ไม่หักปนในยอดขาย
+R08,Missing Description imputed from product master (safeguard; NULL names in this data all have price 0 so R04 catches them first),Completeness,FIX,0,ชื่อสินค้าดึงจาก dim_product ด้วย StockCode ทำให้ไม่ต้องทิ้งยอดขายที่ถูกต้อง
+R09,Missing Customer ID mapped to Unknown customer (key -1),Completeness,DEFAULT_UNKNOWN,229194,เป็นยอดขายจริงของลูกค้าที่ไม่ลงทะเบียน (~15% ของรายได้) ถ้าทิ้งจะทำให้ยอดรวมต่ำกว่าความจริง
+R10,Trim / upper-case / collapse spaces in Description & StockCode,Consistency,FIX,257014,ชื่อเดียวกันที่ต่างแค่ช่องว่างหรือตัวพิมพ์จะถูกนับเป็นสินค้าคนละตัว
+R11,"Standardise country names (EIRE, RSA, USA, Korea, Czech Republic, …) via mapping table",Consistency,FIX,21387,ชื่อประเทศต้องตรงกับ JSON เพื่อเชื่อม region/สกุลเงิน; 'Unspecified' ใช้สมาชิก Unknown (-1) แทนการทิ้งยอดขาย
+R12,Fill missing FX rates on weekends/US holidays (forward-fill last business day),Completeness,FIX,5238,ยอดขายเกิดวันเสาร์-อาทิตย์/วันหยุดสหรัฐฯ ที่ไม่มีอัตรา จึงใช้อัตราวันทำการล่าสุด (แนวปฏิบัติทางบัญชี) แทนการทิ้งแถว
+R13,Correct current-state currency to historical currency (Lithuania EUR -> LTL),Accuracy,FIX,1,JSON เป็นข้อมูลปัจจุบัน แต่ช่วง 2009-2011 ลิทัวเนียยังใช้ LTL หากไม่แก้จะคำนวณรายได้สกุลท้องถิ่นผิด

@@ -1,0 +1,3 @@
+﻿schema,tables_joined,dim_tables_for_country,avg_query_ms,same_result
+Star,2,1,359.5,True
+Snowflake,4,3,515.3,True

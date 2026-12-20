@@ -1,0 +1,7 @@
+﻿id,business_question,measures,dimensions,fact,olap_queries
+BQ1,ยอดขายรายเดือนเปลี่ยนแปลงอย่างไร เดือนไหนเป็นพีค และปี 2011 โตกว่า 2010 เท่าไร (YoY),"Net revenue (GBP), Orders, MoM %, YoY %",Date (Year>Quarter>Month),fact_sales,"Q01, Q02"
+BQ2,ตลาดต่างประเทศใด/ภูมิภาคใดสร้างรายได้สูงสุดและโตเร็วที่สุด และค่าเงินมีผลต่อรายได้เมื่อคิดเป็น USD อย่างไร,"Revenue GBP/USD, Growth %, Customers, Share %","Country (Region>Subregion>Country), Date",fact_sales,"Q03, Q04, Q07, Q13"
+BQ3,หมวดสินค้าและสินค้าใดเป็นตัวทำรายได้หลัก (Pareto 80/20),"Revenue, Units, Cumulative share %","Product (Category>Product), Date",fact_sales,"Q05, Q06, Q07"
+BQ4,รายได้มาจากลูกค้าเก่า (กลับมาซื้อซ้ำ) เทียบลูกค้าใหม่เท่าไร และกระจุกตัวในลูกค้ารายใหญ่แค่ไหน,"New / Returning customers, Returning revenue share %, Decile share %","Customer (cohort), Date",fact_sales,"Q08, Q09"
+BQ5,หมวดสินค้า/ประเทศใดมีอัตราการยกเลิก-คืนสินค้า (มูลค่า) สูงที่สุด,"Returned GBP, Return rate %","Product, Country, Date",fact_returns + fact_sales,"Q10, Q11"
+BQ6,ลูกค้าสั่งซื้อวันไหน/ช่วงเวลาใดมากที่สุด (ใช้วางแผนกำลังคนและเวลาส่งแคมเปญ),"Orders, Avg order value","Date (Day of week), Time (Day part/Hour)",fact_sales,Q12

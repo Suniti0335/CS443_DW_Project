@@ -1,0 +1,27 @@
+﻿check,expected,actual,result
+C01 Rows: Excel source = staged rows,1067371,1067371,PASS
+C02 Batch 1 rows: extracted = sales + returns + quarantine + dropped,525461,525461,PASS
+C02 Batch 2 rows: extracted = sales + returns + quarantine + dropped,541910,541910,PASS
+C03 Rows: fact_sales = SUM(batch sales),1007861,1007861,PASS
+C04 Rows: fact_returns = SUM(batch returns),19066,19066,PASS
+C05 Amount (GBP): staging = sales - returns + quarantine + dropped,19287250.57,19287250.55,PASS
+C06 Quantity: staging = sales - returns + quarantine + dropped,10608492,10608492,PASS
+C07 Distinct sales invoices = OK invoices from transform,40025,40025,PASS
+C08 Orphan FK fact_sales.date_key -> dim_date,0,0,PASS
+C08 Orphan FK fact_sales.time_key -> dim_time,0,0,PASS
+C08 Orphan FK fact_sales.customer_key -> dim_customer,0,0,PASS
+C08 Orphan FK fact_sales.product_key -> dim_product,0,0,PASS
+C08 Orphan FK fact_sales.country_key -> dim_country,0,0,PASS
+C08 Orphan FK fact_returns.date_key -> dim_date,0,0,PASS
+C08 Orphan FK fact_returns.time_key -> dim_time,0,0,PASS
+C08 Orphan FK fact_returns.customer_key -> dim_customer,0,0,PASS
+C08 Orphan FK fact_returns.product_key -> dim_product,0,0,PASS
+C08 Orphan FK fact_returns.country_key -> dim_country,0,0,PASS
+C09 Unknown product key used (should be 0),0,0,PASS
+C10 SCD2: exactly one current row per customer,0,0,PASS
+C11 SCD2: no overlapping validity intervals,0,0,PASS
+C12 SCD2: fact country = customer version country (registered),0,0,PASS
+"C13 Grain: no duplicate (invoice_no, invoice_line_no)",0,0,PASS
+C14 FX coverage: every sale has USD amount,0,0,PASS
+C15 No cross-batch invoice loaded twice,0,0,PASS
+"C16 Fact sales rows >= 10,000 and >= 1 year",True,True,PASS
